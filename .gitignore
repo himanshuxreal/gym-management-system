@@ -18,6 +18,7 @@ desktop.ini
 
 # === Database ===
 *.db
+gym.db
 
 # === Logs ===
 *.log

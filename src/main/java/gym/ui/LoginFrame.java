@@ -4,7 +4,6 @@ import gym.service.AuthService;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
-import java.awt.geom.*;
 
 /**
  * Dark Mode Login Frame with animated elements.
@@ -34,7 +33,8 @@ public class LoginFrame extends JFrame {
 
         // Root panel — dark background
         JPanel root = new JPanel(new BorderLayout()) {
-            @Override protected void paintComponent(Graphics g) {
+            @Override
+            protected void paintComponent(Graphics g) {
                 Graphics2D g2 = (Graphics2D) g.create();
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
                 // Gradient background
@@ -49,7 +49,8 @@ public class LoginFrame extends JFrame {
 
         // ===== TOP SECTION: Logo =====
         JPanel topPanel = new JPanel() {
-            @Override protected void paintComponent(Graphics g) {
+            @Override
+            protected void paintComponent(Graphics g) {
                 Graphics2D g2 = (Graphics2D) g.create();
                 g2.setColor(UIConstants.BG_SIDEBAR_HEAD);
                 g2.fillRect(0, 0, getWidth(), getHeight());
@@ -63,7 +64,8 @@ public class LoginFrame extends JFrame {
         topPanel.setLayout(new GridBagLayout());
 
         GridBagConstraints gbcTop = new GridBagConstraints();
-        gbcTop.gridx = 0; gbcTop.gridy = 0;
+        gbcTop.gridx = 0;
+        gbcTop.gridy = 0;
 
         JLabel gymIcon = new JLabel("GYM");
         gymIcon.setFont(new Font("Consolas", Font.BOLD, 40));
@@ -87,7 +89,8 @@ public class LoginFrame extends JFrame {
         gbc.insets = new Insets(8, 50, 8, 50);
 
         // Sign in label
-        gbc.gridx = 0; gbc.gridy = 0;
+        gbc.gridx = 0;
+        gbc.gridy = 0;
         JLabel signInLabel = new JLabel("Sign In");
         signInLabel.setFont(new Font("Trebuchet MS", Font.BOLD, 24));
         signInLabel.setForeground(UIConstants.TEXT_PRIMARY);
@@ -102,13 +105,15 @@ public class LoginFrame extends JFrame {
         formPanel.add(subSignIn, gbc);
 
         // Username
-        gbc.gridy = 2; gbc.insets = new Insets(5, 50, 2, 50);
+        gbc.gridy = 2;
+        gbc.insets = new Insets(5, 50, 2, 50);
         JLabel userLabel = new JLabel("USERNAME");
         userLabel.setFont(new Font("Calibri", Font.BOLD, 11));
         userLabel.setForeground(UIConstants.ACCENT);
         formPanel.add(userLabel, gbc);
 
-        gbc.gridy = 3; gbc.insets = new Insets(0, 50, 12, 50);
+        gbc.gridy = 3;
+        gbc.insets = new Insets(0, 50, 12, 50);
         usernameField = new JTextField(20);
         usernameField.setFont(new Font("Calibri", Font.PLAIN, 15));
         usernameField.setBackground(UIConstants.BG_INPUT);
@@ -121,13 +126,15 @@ public class LoginFrame extends JFrame {
         formPanel.add(usernameField, gbc);
 
         // Password
-        gbc.gridy = 4; gbc.insets = new Insets(5, 50, 2, 50);
+        gbc.gridy = 4;
+        gbc.insets = new Insets(5, 50, 2, 50);
         JLabel passLabel = new JLabel("PASSWORD");
         passLabel.setFont(new Font("Calibri", Font.BOLD, 11));
         passLabel.setForeground(UIConstants.ACCENT);
         formPanel.add(passLabel, gbc);
 
-        gbc.gridy = 5; gbc.insets = new Insets(0, 50, 20, 50);
+        gbc.gridy = 5;
+        gbc.insets = new Insets(0, 50, 20, 50);
         passwordField = new JPasswordField(20);
         passwordField.setFont(new Font("Calibri", Font.PLAIN, 15));
         passwordField.setBackground(UIConstants.BG_INPUT);
@@ -140,9 +147,11 @@ public class LoginFrame extends JFrame {
         formPanel.add(passwordField, gbc);
 
         // Animated LOGIN button
-        gbc.gridy = 6; gbc.insets = new Insets(5, 50, 10, 50);
+        gbc.gridy = 6;
+        gbc.insets = new Insets(5, 50, 10, 50);
         JButton loginBtn = new JButton("LOGIN") {
-            @Override protected void paintComponent(Graphics g) {
+            @Override
+            protected void paintComponent(Graphics g) {
                 Graphics2D g2 = (Graphics2D) g.create();
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
                 g2.setColor(getBackground());
@@ -163,13 +172,23 @@ public class LoginFrame extends JFrame {
 
         // Button hover animation
         loginBtn.addMouseListener(new MouseAdapter() {
-            @Override public void mouseEntered(MouseEvent e) { loginBtn.setBackground(UIConstants.ACCENT_HOVER); loginBtn.repaint(); }
-            @Override public void mouseExited(MouseEvent e) { loginBtn.setBackground(UIConstants.ACCENT); loginBtn.repaint(); }
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                loginBtn.setBackground(UIConstants.ACCENT_HOVER);
+                loginBtn.repaint();
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                loginBtn.setBackground(UIConstants.ACCENT);
+                loginBtn.repaint();
+            }
         });
         formPanel.add(loginBtn, gbc);
 
         // Hint
-        gbc.gridy = 7; gbc.insets = new Insets(5, 50, 20, 50);
+        gbc.gridy = 7;
+        gbc.insets = new Insets(5, 50, 20, 50);
         JLabel hintLabel = new JLabel("Default: admin / admin123", SwingConstants.CENTER);
         hintLabel.setFont(new Font("Calibri", Font.ITALIC, 12));
         hintLabel.setForeground(UIConstants.TEXT_SECONDARY);
@@ -187,15 +206,24 @@ public class LoginFrame extends JFrame {
     /** Pulsing glow animation for the accent bar */
     private void startPulseAnimation() {
         pulseTimer = new Timer(50, e -> {
-            if (glowUp) { glowAlpha += 0.03f; if (glowAlpha >= 1f) glowUp = false; }
-            else { glowAlpha -= 0.03f; if (glowAlpha <= 0.1f) glowUp = true; }
+            if (glowUp) {
+                glowAlpha += 0.03f;
+                if (glowAlpha >= 1f)
+                    glowUp = false;
+            } else {
+                glowAlpha -= 0.03f;
+                if (glowAlpha <= 0.1f)
+                    glowUp = true;
+            }
             repaint();
         });
         pulseTimer.start();
     }
 
-    @Override public void dispose() {
-        if (pulseTimer != null) pulseTimer.stop();
+    @Override
+    public void dispose() {
+        if (pulseTimer != null)
+            pulseTimer.stop();
         super.dispose();
     }
 

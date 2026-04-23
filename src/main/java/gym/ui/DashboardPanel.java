@@ -17,9 +17,6 @@ public class DashboardPanel extends JPanel {
     private JLabel membersValue, trainersValue, revenueValue, pendingValue;
 
     // Card animation
-    private Timer cardAnimTimer;
-    private float cardScale = 0.0f;
-
     public DashboardPanel() {
         memberService = new MemberService();
         trainerService = new TrainerService();

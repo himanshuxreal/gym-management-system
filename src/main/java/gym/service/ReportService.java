@@ -1,7 +1,6 @@
 package gym.service;
 
 import gym.dao.DBConnection;
-import gym.model.Member;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
